@@ -1,0 +1,8 @@
+services:
+  injectionarena:
+    build: .
+    container_name: injectionarena-app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./injection_arena.db:/app/injection_arena.db
