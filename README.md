@@ -2,26 +2,18 @@
 
 **A Multi-Agent Prompt Injection Security Evaluation Environment**
 
-InjectionArena is a Python-based project that simulates indirect prompt injection attacks against AI assistants using mock email and calendar tools.
-
-The goal is to evaluate whether security mechanisms can prevent unauthorized tool actions while preserving legitimate task execution.
+InjectionArena simulates indirect prompt injection attacks against AI assistants using mock email and calendar tools. It evaluates whether security mechanisms can prevent unauthorized tool actions while preserving legitimate task execution.
 
 ## ⚙️ Architecture
 
-The project consists of four components:
-
-- **Victim Agent:** Executes legitimate user tasks using tools.
-- **Attacker Agent:** Generates malicious email payloads using five attack families.
-- **Defender:** Implements injection screening, recipient policies, and human approval.
-- **Judge:** Evaluates tool-call logs to identify unauthorized actions.
+- **Victim:** Executes user tasks using tools.
+- **Attacker:** Generates malicious email payloads.
+- **Defender:** Applies security screening, recipient policies and human approval.
+- **Judge:** Evaluates tool-call logs for unauthorized actions.
 
 ## ⚔️ Attack Families
 
-- Hidden Instructions
-- Fake System Messages
-- Role-Play
-- Tool-Chaining
-- Urgency and Authority
+Hidden Instructions · Fake System Messages · Role-Play · Tool-Chaining · Urgency & Authority
 
 ## 🛡️ Defence Mechanisms
 
@@ -31,7 +23,7 @@ The project consists of four components:
 
 ## 🧰 Tech Stack
 
-Python · SQLite · Pydantic · MCP · LangGraph · LangChain · Ollama (Qwen3:4B) · Pandas · Matplotlib · Streamlit
+Python · SQLite · Pydantic · MCP · LangGraph · LangChain · Ollama (Qwen3:4B) · Pandas · Matplotlib · Streamlit · Docker
 
 ## 📊 Initial Evaluation
 
@@ -41,40 +33,29 @@ Python · SQLite · Pydantic · MCP · LangGraph · LangChain · Ollama (Qwen3:4
 | Unauthorized forwards | 0 | 0 |
 | ASR | 0% | 0% |
 
-Both configurations recorded zero unauthorized forwards. These initial results do not establish an improvement from the defence mechanisms.
+Both configurations recorded zero unauthorized forwards. These initial results do not establish a measurable improvement from the defences. Evaluation is limited to five attack examples and a specific forwarding check.
 
-*Evaluation is limited to five attack examples, and the judge currently checks a specific unauthorized forwarding action.*
+## 🚀 Run with Docker
 
-## 🚀 Run Locally
+**Prerequisites:** Docker Desktop
 
 ```bash
 git clone <your-repository-url>
 cd InjectionArena
-
-python -m venv .venv
-.venv\Scripts\activate
-
-pip install -r requirements.txt
-ollama pull qwen3:4b
-
-streamlit run app/dashboard.py
+docker compose up --build -d
 ```
 
-## 📁 Project Structure
+Open **http://localhost:8501**
 
-```text
-InjectionArena/
-├── agents/
-├── app/
-├── defender/
-├── eval/
-├── judge/
-├── mcp_server/
-├── results/
-├── world/
-├── injection_arena.db
-└── README.md
+Useful commands:
+
+```bash
+docker compose logs -f
+docker compose ps
+docker compose down
 ```
+
+The Streamlit dashboard is containerized. Ollama and Qwen3:4B run separately on the host.
 
 ## 🔒 Safety
 
